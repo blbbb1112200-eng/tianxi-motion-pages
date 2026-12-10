@@ -17,7 +17,7 @@ function storage(op,data){
  });
 }
 async function decrypt(key,id,path){
- const r=await fetch(folder+id+'.bin'+(id==='manifest'?'?rev=0d716514091619e5b199251f681b1344':''),{cache:'no-store',redirect:'error'});
+ const r=await fetch(folder+id+'.bin'+(id==='manifest'?'?rev=54abb500138571a925458503f714ede1':''),{cache:'no-store',redirect:'error'});
  if(!r.ok)throw Error('unavailable');
  const b=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode(path)},key,b.subarray(12));
